@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>주햄체</title>
+<link rel="preload" href="youra.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Youra;src:url(youra.woff2) format('woff2');font-display:block}
+*{box-sizing:border-box}
+body{margin:0;background:#ebe8df;color:#443b32;font:14px system-ui,sans-serif;word-break:keep-all}
+header,nav,footer,.set,button,.brand{display:flex;align-items:center}
+header,footer{justify-content:space-between}
+header{padding:18px 5%;background:#faf9f5;border-bottom:1px solid #dcd7ca}
+.brand{font:700 21px serif;gap:11px;letter-spacing:-1px}
+svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.brand svg{width:36px;height:36px;color:#964e35;transform:rotate(-9deg)}
+small{font:italic 15px Georgia;color:#877866;letter-spacing:0}
+button{font:inherit;gap:7px;border:0;border-radius:9px;cursor:pointer;background:none;padding:9px 11px;color:inherit;justify-content:center;white-space:nowrap}
+button:hover{background:#ede7de}
+#print{background:#814b38;color:white;padding:12px 19px}#print:hover{background:#663825}
+.set{gap:5px}
+main{max-width:934px;margin:auto;padding:26px 16px 40px}
+nav{background:#fbfaf7;border:1px solid #dbd6cb;border-radius:14px;padding:12px 16px;justify-content:space-around;gap:10px;flex-wrap:wrap;box-shadow:0 2px 4px #49391e08}
+label{display:flex;align-items:center;gap:8px;font-size:13px}
+input{width:78px;accent-color:#94573d;cursor:pointer;margin:0}
+output{font:13px monospace;min-width:22px;text-align:right}
+select{border:1px solid #ddd6cb;background:#fffefa;color:inherit;font:inherit;border-radius:7px;padding:8px}
+#inks{gap:10px}
+#inks button{background:var(--c);width:21px;height:21px;border-radius:100%;padding:0}
+#inks [aria-pressed=true]{outline:1px solid var(--c);outline-offset:3px}
+footer{margin:14px 4px 12px;color:#766b5d;font-size:13px}
+article{background:#fffaf0;min-height:795px;position:relative;padding:64px 8% 90px;box-shadow:0 1px 3px #64472120,0 14px 35px #60472813;cursor:text}
+article:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.095;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22256%22%20height%3D%22256%22%3E%3Cfilter%20id%3D%22paper%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeTurbulence%20baseFrequency%3D%22.77%22%20numOctaves%3D%223%22%20type%3D%22fractalNoise%22%20seed%3D%222%22%20stitchTiles%3D%22stitch%22%20result%3D%22grain%22%2F%3E%3CfeTurbulence%20baseFrequency%3D%22.13%20.49%22%20type%3D%22fractalNoise%22%20numOctaves%3D%223%22%20seed%3D%227%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeComposite%20in2%3D%22grain%22%20operator%3D%22arithmetic%22%20k2%3D%22.33%22%20k3%3D%22.67%22%2F%3E%3CfeColorMatrix%20values%3D%221%200%200%200%200%201%200%200%200%200%201%200%200%200%200%200%200%200%200%201%22%2F%3E%3CfeComponentTransfer%3E%3CfeFuncR%20type%3D%22linear%22%20slope%3D%224%22%20intercept%3D%22-1.5%22%2F%3E%3CfeFuncG%20type%3D%22linear%22%20slope%3D%224%22%20intercept%3D%22-1.5%22%2F%3E%3CfeFuncB%20type%3D%22linear%22%20slope%3D%224%22%20intercept%3D%22-1.5%22%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url%28%23paper%29%22%2F%3E%3C%2Fsvg%3E")}
+#letter{position:relative}
+#letter{outline:none;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;min-height:645px;font:var(--size)/var(--line) Youra,sans-serif;letter-spacing:var(--gap);color:var(--ink);font-kerning:normal;font-feature-settings:"calt","kern";caret-color:#ba5836}
+#letter:empty:before{content:attr(data-hint);color:#a19789;pointer-events:none}
+.ruled #letter{background:repeating-linear-gradient(transparent 0 calc(var(--line) - 1px),#bdb3a574 calc(var(--line) - 1px) var(--line))}
+.grid #letter{background-image:linear-gradient(#aba59338 1px,transparent 1px),linear-gradient(90deg,#aba59338 1px,transparent 1px);background-size:calc(var(--line)/2) calc(var(--line)/2)}
+#state{font-size:12px}
+@media(max-width:730px){
+header{padding:12px}.brand{font-size:18px;gap:6px}.brand svg{width:28px}small{display:none}
+main{padding:13px 10px}nav{display:grid;grid-template-columns:1fr 1fr;padding:12px;gap:15px 18px}label{justify-content:space-between;gap:4px}input{width:100%;min-width:38px;flex:1}#inks{justify-content:space-between}#gapLabel{grid-column:1/-1}
+article{padding:32px 6% 65px;min-height:65vh}#letter{min-height:55vh}
+button{font-size:13px;padding:8px}#print{padding:10px}footer{margin:7px 2px}
+}
+@media print{body,main,article{margin:0;padding:0;background:white;box-shadow:none}nav,header,footer,article:before,#letter:empty:before{display:none}#letter,article{min-height:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}@page{margin:17mm}}
+</style>
+<header><div class="brand"><svg viewBox="0 0 36 36"><rect x="2" y="7" width="32" height="23" rx="3"/><path d="M3 9l15 12L33 9M3 29l11-11m8 0 11 11"/><path fill="#964e35" d="M18 24c-12-8-3-12 0-8 3-4 12 0 0 8"/></svg>주햄체</div>
+<div class="set"><button id="copy">복사</button><button id="print"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1"/></svg>인쇄 / PDF</button></div></header>
+<main>
+<nav aria-label="편지지 설정">
+<select id="paper" autocomplete="off" aria-label="종이 종류"><option value="" selected>무지 편지지</option><option value="ruled">줄 편지지</option><option value="grid">모눈 편지지</option></select>
+<div id="inks" class="set"></div>
+<label>크기<input id="size" type="range" min="18" max="68" value="39"><output></output></label>
+<label>줄 간격<input id="line" type="range" min="1.15" max="2.5" step=".05" value="1.7"><output></output></label>
+<label id="gapLabel">자간<input id="gap" type="range" min="-1" max="6" step=".25" value="0"><output></output></label>
+</nav>
+<footer><div><span id="count"></span> · <span role="status" id="state">글씨 불러오는 중</span></div>
+<div class="set"><button id="example">예문 바꾸기</button><button id="clear">비우기</button></div></footer>
+<article><div id="letter" contenteditable="plaintext-only" role="textbox" aria-label="손글씨 입력" aria-multiline="true" data-hint="여기에 바로 써 봐." spellcheck="false"></div></article>
+</main>
+<script>
+const $=id=>document.getElementById(id), el=$('letter'), sheet=el.parentNode
+const samples=['유라♡\n\n오늘은 우연히 작은 문구점에 들렀어.\n네가 좋아할 만한 편지지를 한참 고르다가\n결국 제일 처음 본 걸로 골랐어.\n\n이 종이에 가장 먼저 쓰고 싶었던 말은\n그냥, 보고 싶다는 말이야.','버스 맨 뒷자리에 나란히 앉아서\n창밖을 바라보다가 사진을 찍었어.\n바다 위로 햇살이 반짝이는 순간에\n유리창에 비친 네 얼굴도 같이 찍혔더라.','따뜻한 이불 속으로 쏙 들어왔어.\n우리가 같이 걷던 길이 생각나.\n\n유라야, 귤 하나 나눠 먹을까?\n파란 꽃병에 꽃을 꽂아 뒀어.\n\n0123456789   ABC   abc   ! ? ♡']
+let index=0, undo=null, ready='글씨 불러오는 중',timer
+function status(s){clearTimeout(timer);$('state').textContent=s;timer=setTimeout(()=>$('state').textContent=ready,2000)}
+function count(){let t=el.innerText.normalize('NFC');$('count').textContent=Array.from(t).length+'자'}
+function replace(t){undo=el.innerText||null;el.textContent=t;count();$('clear').textContent=undo?'되돌리기':'비우기'}
+function adjust(){
+ for(const node of document.querySelectorAll('input'))node.nextElementSibling.textContent=node.value
+ sheet.style.setProperty('--size',$('size').value+'px')
+ sheet.style.setProperty('--line',($('size').value*$('line').value)+'px')
+ sheet.style.setProperty('--gap',$('gap').value+'px')
+ sheet.className=$('paper').value
+}
+if(innerWidth<730)$('size').value=26
+for(const [name,c] of Object.entries({'먹색':'#332922','남색':'#294368','솔잎색':'#365847','적갈색':'#994637'})){
+ let b=document.createElement('button');b.title=name;b.setAttribute('aria-label',name);b.style.setProperty('--c',c)
+ b.onclick=()=>{sheet.style.setProperty('--ink',c);for(let n of $('inks').children)n.setAttribute('aria-pressed',n===b)}
+ $('inks').append(b)
+}
+$('paper').selectedIndex=0;
+window.addEventListener('pageshow',e=>{if(!e.persisted){$('paper').selectedIndex=0;adjust()}});
+$('inks').firstChild.click();document.querySelector('nav').oninput=adjust;adjust()
+el.textContent=samples[0];count()
+el.oninput=()=>{undo=null;$('clear').textContent='비우기';count()}
+sheet.onclick=()=>el.focus()
+$('clear').onclick=()=>{if(undo!==null){el.textContent=undo;undo=null;$('clear').textContent='비우기';count()}else replace('');el.focus()}
+$('example').onclick=()=>{if(el.innerText&&!samples.includes(el.innerText)&&!confirm('작성 중인 글을 예문으로 바꿀까요?'))return;replace(samples[++index%samples.length])}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(el.innerText);status('텍스트 복사 완료')}catch{status('글을 선택해 복사해 주세요')}}
+$('print').onclick=async()=>{await document.fonts.ready;window.print()}
+document.fonts.load('30px Youra','유라').then(()=>{ready='자동 저장 안 됨';status(ready)}).catch(()=>{ready='글꼴 로딩 실패 · 새로고침';status(ready)})
+</script></html>
